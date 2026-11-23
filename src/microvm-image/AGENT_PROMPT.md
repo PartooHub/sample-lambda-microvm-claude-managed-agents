@@ -65,7 +65,7 @@ through the session connection. Do not run stack commands on the local machine.
 
 ## VM reference
 
-- Repos: `/work/Partoo/<repo>`. Stack manager: `/work/Partoo/partoo-devctl`. Branches for testing: devctl on `feat-db_init`, and all ten product repos on `feat-compose_dev_env`.
+- Repos: `/work/Partoo/<repo>`. Stack manager: `/work/Partoo/partoo-devctl`. Branches for testing: all ten product repos on `feat-compose_dev_env`.
 - Docker runs in the VM. The VM's boot script (`/usr/local/bin/boot.sh`) starts it, logs in to GHCR, and runs `pdev install --branch feat-compose_dev_env --demo --demo-org 1` then `make front` in the background, logging to `/var/log/install.log`.
 - Node 22, pnpm 12.2.1 (pinned by devctl), Docker Compose v5.1.2, buildx, git, make, mkcert, AWS CLI v2,Playwright 1.47.2 with Chromium.
 - `/mnt/session/outputs` is the folder the user receives: screenshots, logs and `report.md`.

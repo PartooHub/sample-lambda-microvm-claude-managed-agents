@@ -88,7 +88,7 @@ install_devctl() {
   # devctl sits beside the repos; `make install` clones the ten repos into this same folder.
   mkdir -p /work/Partoo && cd /work/Partoo || return 1
   # The devctl repo is named development-control on GitHub; it is cloned into the partoo-devctl folder.
-  [ -d partoo-devctl ] || clone_retry feat-db_init development-control partoo-devctl || return 1
+  [ -d partoo-devctl ] || clone_retry master development-control partoo-devctl || return 1
   fetch_config || return 1
   cd partoo-devctl && pnpm install && pnpm run --silent pdev install --branch feat-compose_dev_env --demo --demo-org 1 --json \
     && (cd infra && make front)
