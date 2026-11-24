@@ -73,7 +73,7 @@ clone_retry() { # <branch> <repo on GitHub> <target folder>
 fetch_config() {
   : "${AWS_REGION:?AWS_REGION must be set at launch}"
   # Clone partoo first so the file has a place; make clone leaves existing checkouts alone.
-  [ -d partoo ] || clone_retry feat-compose_dev_env partoo partoo || return 1
+  [ -d partoo ] || clone_retry master partoo partoo || return 1
   # Write to a temp file first: a failed fetch must not leave a truncated config behind.
   if aws secretsmanager get-secret-value --region "$AWS_REGION" --secret-id dev_env \
       --query SecretString --output text | base64 -d | gunzip > partoo/development.ini.tmp; then
@@ -90,7 +90,7 @@ install_devctl() {
   # The devctl repo is named development-control on GitHub; it is cloned into the partoo-devctl folder.
   [ -d partoo-devctl ] || clone_retry master development-control partoo-devctl || return 1
   fetch_config || return 1
-  cd partoo-devctl && pnpm install && pnpm run --silent pdev install --branch feat-compose_dev_env --demo --demo-org 1 --json \
+  cd partoo-devctl && pnpm install && pnpm run --silent pdev install --demo --demo-org 1 --json \
     && (cd infra && make front)
 }
 
